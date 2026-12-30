@@ -1,12 +1,11 @@
 import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { access } from "node:fs/promises";
-import path from "node:path";
 import { getDictionary, type Locale } from "@/app/i18n/dictionaries";
 import { banyuatisCaseStudy, banyuatisPaths } from "@/app/i18n/banyuatis-case-study";
 import Navbar from "@/components/layout/Navbar";
 import ContactSection from "@/components/sections/ContactSection";
+import CvDownload from "@/components/sections/CvDownload";
 import ScrollMotion from "@/components/sections/ScrollMotion";
 import ProjectIllustration from "@/components/sections/ProjectIllustration";
 import portrait from "@/public/images/my_photo.png";
@@ -26,7 +25,7 @@ const technologies = [
 ];
 
 export default async function PortfolioPage({ locale }: { locale: Locale }) {
-  const { skip, hero, nav, projects: projectCopy, about, experience: work, certificates: credentials, contact, backToTop } = getDictionary(locale);
+  const { skip, hero, cv, nav, projects: projectCopy, about, experience: work, certificates: credentials, contact, backToTop } = getDictionary(locale);
   const erpDetails = {
     role: work.developer.role,
     technologies: "PHP, CodeIgniter 3, MySQL",
@@ -67,10 +66,6 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
     { title: credentials.bnsp, issuer: "BNSP" },
     { title: "Certificate Business Intelligence Associate", issuer: "Logical Operations" },
   ];
-  const hasCv = await access(path.join(process.cwd(), "public", "CV.pdf")).then(
-    () => true,
-    () => false,
-  );
 
   return (
     <>
@@ -85,11 +80,7 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
             <p className="hero-description">{hero.description}</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#portfolio">{hero.projects} <ArrowDown size={17} aria-hidden="true" /></a>
-              {hasCv ? (
-                <a className="button button-secondary" href="/CV.pdf" download>{hero.download} <ArrowDown size={17} aria-hidden="true" /></a>
-              ) : (
-                <a className="button button-secondary" href="#experience">{hero.experience} <ArrowUpRight size={17} aria-hidden="true" /></a>
-              )}
+              <CvDownload locale={locale} title={hero.download} copy={cv} />
             </div>
             <ul className="tags hero-stack" aria-label={hero.stack}>
               {technologies.map(({ label, desktopOnly }) => (

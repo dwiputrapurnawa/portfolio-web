@@ -12,6 +12,10 @@ const id = {
     "location": "Berbasis di Bali, Indonesia",
     "portrait": "Foto Ida Bagus Dwi Putra Purnawa"
   },
+  "cv": {
+    "description": "Pilih bahasa CV yang ingin diunduh.",
+    "close": "Tutup"
+  },
   "nav": {
     "label": "Navigasi utama",
     "home": "Dwi Putra, beranda",
@@ -118,6 +122,10 @@ const en: typeof id = {
     "stack": "Core technology stack",
     "location": "Based in Bali, Indonesia",
     "portrait": "Portrait of Ida Bagus Dwi Putra Purnawa"
+  },
+  "cv": {
+    "description": "Choose a language to download the PDF.",
+    "close": "Close"
   },
   "nav": {
     "label": "Main navigation",
