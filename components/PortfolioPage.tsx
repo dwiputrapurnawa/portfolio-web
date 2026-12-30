@@ -2,40 +2,17 @@ import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { access } from "node:fs/promises";
 import path from "node:path";
+import { getDictionary, type Locale } from "@/app/i18n/dictionaries";
 import Navbar from "@/components/layout/Navbar";
 import ContactSection from "@/components/sections/ContactSection";
 import ScrollMotion from "@/components/sections/ScrollMotion";
 import portrait from "@/public/images/my_photo.png";
 
-const projects = [
-  {
-    title: "ERP Kopi Banyuatis",
-    client: "Kopi Banyuatis",
-    type: "Enterprise Resource Planning",
-    image: "/images/kopi-banyuatis.png",
-    logoStyle: "coffee",
-    description: "Sistem ERP yang menghubungkan pembelian, penjualan, persediaan, dan akuntansi. Pengembangan mencakup alur transaksi lintas modul, pergerakan stok, serta integrasi ke sistem akuntansi.",
-    tags: ["Pembelian", "Penjualan", "Akunting"],
-  },
-  {
-    title: "ERP Ngiring Ngewedang",
-    client: "Ngiring Ngewedang",
-    type: "Enterprise Resource Planning",
-    image: "/images/ngiring-ngewedang.png",
-    logoStyle: "ngewedang",
-    description: "Pengembangan modul pembelian bahan dan produk ritel dengan integrasi akuntansi. Cakupannya meliputi uang muka, pembayaran faktur, retur pembelian, dan pemantauan status jurnal.",
-    tags: ["Pembelian", "Penjualan", "Akunting"],
-  },
-  {
-    title: "Sistem Operasional Sarana Ternak",
-    client: "Puri Pangan Sejati",
-    type: "Sistem operasional",
-    image: "/images/puri-pangan-sejati.png",
-    logoStyle: "farm",
-    description: "Aplikasi untuk mendukung operasional sarana ternak dengan otomatisasi tugas administratif, pengolahan data, dan pelaporan harian.",
-    tags: ["Otomatisasi", "Pelaporan"],
-  },
-];
+const projectAssets = {
+  banyuatis: { client: "Kopi Banyuatis", image: "/images/kopi-banyuatis.png", logoStyle: "coffee" },
+  ngewedang: { client: "Ngiring Ngewedang", image: "/images/ngiring-ngewedang.png", logoStyle: "ngewedang" },
+  farm: { client: "Puri Pangan Sejati", image: "/images/puri-pangan-sejati.png", logoStyle: "farm" },
+};
 
 const technologies = [
   { label: "PHP" },
@@ -45,33 +22,23 @@ const technologies = [
   { label: "MySQL" },
 ];
 
-const experience = [
-  {
-    role: "Web Developer",
-    company: "PT Guna Teknologi Nusantara",
-    period: "Feb 2024 – sekarang",
-    description: "Mengembangkan sistem ERP, situs web, dan aplikasi operasional perusahaan.",
-  },
-  {
-    role: "Quality Assurance Engineer (Magang)",
-    company: "Dinas Komunikasi, Informatika dan Statistik Provinsi Bali",
-    period: "Okt 2021 – Jan 2022",
-    description: "Menguji aplikasi web dan mobile, mendokumentasikan bug, dan menyusun laporan pengujian.",
-  },
-];
-
-const specialties = [
-  { title: "Aplikasi bisnis", description: "ERP, sistem operasional, dan aplikasi web." },
-  { title: "Frontend", description: "React, Next.js, TypeScript, dan Tailwind CSS." },
-  { title: "Backend & integrasi", description: "PHP, Laravel, CodeIgniter, Node.js, dan MySQL." },
-];
-
-const certificates = [
-  { title: "Sertifikat Kompetensi BNSP – Software Development", issuer: "BNSP" },
-  { title: "Certificate Business Intelligence Associate", issuer: "Logical Operations" },
-];
-
-export default async function Home() {
+export default async function PortfolioPage({ locale }: { locale: Locale }) {
+  const { skip, hero, nav, projects: projectCopy, about, experience: work, certificates: credentials, contact, backToTop } = getDictionary(locale);
+  const tags = projectCopy.tags;
+  const erpTags = [tags.purchasing, tags.sales, tags.accounting];
+  const projects = [
+    { ...projectAssets.banyuatis, title: "ERP Kopi Banyuatis", type: "Enterprise Resource Planning", description: projectCopy.banyuatis, tags: erpTags },
+    { ...projectAssets.ngewedang, title: "ERP Ngiring Ngewedang", type: "Enterprise Resource Planning", description: projectCopy.ngewedang, tags: erpTags },
+    { ...projectAssets.farm, title: projectCopy.farmTitle, type: projectCopy.farmType, description: projectCopy.farm, tags: [tags.automation, tags.reporting] },
+  ];
+  const experience = [
+    { ...work.developer, company: "PT Guna Teknologi Nusantara" },
+    { ...work.qa, company: "Dinas Komunikasi, Informatika dan Statistik Provinsi Bali" },
+  ];
+  const certificates = [
+    { title: credentials.bnsp, issuer: "BNSP" },
+    { title: "Certificate Business Intelligence Associate", issuer: "Logical Operations" },
+  ];
   const hasCv = await access(path.join(process.cwd(), "public", "CV.pdf")).then(
     () => true,
     () => false,
@@ -79,24 +46,24 @@ export default async function Home() {
 
   return (
     <>
-      <a className="skip-link" href="#main">Langsung ke konten</a>
-      <Navbar />
+      <a className="skip-link" href="#main">{skip}</a>
+      <Navbar locale={locale} copy={nav} />
       <main id="main">
         <ScrollMotion />
         <section id="home" className="shell hero" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow">Ida Bagus Dwi Putra Purnawa</p>
             <h1 id="hero-title"><span>Full Stack</span> Web Developer.</h1>
-            <p className="hero-description">Saya mengembangkan ERP, aplikasi operasional, dan integrasi akuntansi untuk mendukung alur kerja bisnis.</p>
+            <p className="hero-description">{hero.description}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#portfolio">Lihat proyek <ArrowDown size={17} aria-hidden="true" /></a>
+              <a className="button button-primary" href="#portfolio">{hero.projects} <ArrowDown size={17} aria-hidden="true" /></a>
               {hasCv ? (
-                <a className="button button-secondary" href="/CV.pdf" download>Unduh CV <ArrowDown size={17} aria-hidden="true" /></a>
+                <a className="button button-secondary" href="/CV.pdf" download>{hero.download} <ArrowDown size={17} aria-hidden="true" /></a>
               ) : (
-                <a className="button button-secondary" href="#experience">Pengalaman <ArrowUpRight size={17} aria-hidden="true" /></a>
+                <a className="button button-secondary" href="#experience">{hero.experience} <ArrowUpRight size={17} aria-hidden="true" /></a>
               )}
             </div>
-            <ul className="tags hero-stack" aria-label="Stack utama">
+            <ul className="tags hero-stack" aria-label={hero.stack}>
               {technologies.map(({ label, desktopOnly }) => (
                 <li key={label} className={desktopOnly ? "desktop-tech" : undefined}>{label}</li>
               ))}
@@ -108,15 +75,15 @@ export default async function Home() {
           </div>
           <figure className="portrait">
             <div className="portrait-frame">
-              <Image src={portrait} alt="Ida Bagus Dwi Putra Purnawa" fill priority sizes="(max-width: 420px) calc(100vw - 60px), 346px" />
+              <Image src={portrait} alt={hero.portrait} fill priority sizes="(max-width: 420px) calc(100vw - 60px), 346px" />
             </div>
-            <figcaption>Berbasis di Bali, Indonesia</figcaption>
+            <figcaption>{hero.location}</figcaption>
           </figure>
         </section>
 
         <section id="portfolio" className="shell section" aria-labelledby="projects-title">
           <div className="section-heading">
-            <h2 id="projects-title">Proyek dan implementasi</h2>
+            <h2 id="projects-title">{projectCopy.heading}</h2>
           </div>
           <div className="project-grid">
             {projects.map((project) => (
@@ -133,7 +100,7 @@ export default async function Home() {
                   <p className="eyebrow">{project.type}</p>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  <ul className="tags" aria-label="Lingkup proyek">
+                  <ul className="tags" aria-label={projectCopy.scope}>
                     {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                   </ul>
                 </div>
@@ -144,11 +111,11 @@ export default async function Home() {
 
         <section id="about" className="shell section about" aria-labelledby="about-title">
           <div id="services">
-            <h2 id="about-title">Tentang saya.</h2>
-            <p>Saya developer berbasis di Bali. Fokus saya adalah merancang aplikasi yang sesuai dengan cara tim bekerja, mulai dari antarmuka hingga data dan integrasi.</p>
+            <h2 id="about-title">{about.heading}</h2>
+            <p>{about.description}</p>
           </div>
           <div className="specialties" id="skills">
-            {specialties.map(({ title, description }) => (
+            {about.specialties.map(({ title, description }) => (
               <article key={title} data-scroll-motion>
                 <h3>{title}</h3>
                 <p>{description}</p>
@@ -158,7 +125,7 @@ export default async function Home() {
         </section>
 
         <section id="experience" className="shell section split" aria-labelledby="experience-title">
-          <h2 id="experience-title">Pengalaman.</h2>
+          <h2 id="experience-title">{work.heading}</h2>
           <div className="timeline">
             {experience.map(({ role, company, period, description }) => (
               <article key={role} data-scroll-motion>
@@ -172,23 +139,23 @@ export default async function Home() {
         </section>
 
         <section id="certificates" className="shell section split" aria-labelledby="certificates-title">
-          <h2 id="certificates-title">Sertifikasi.</h2>
+          <h2 id="certificates-title">{credentials.heading}</h2>
           <div className="credentials">
             {certificates.map(({ title, issuer }) => (
               <article key={title} data-scroll-motion>
                 <h3>{title}</h3>
-                <p>{issuer} · 2022 · Kedaluwarsa</p>
+                <p>{issuer} · 2022 · {credentials.expired}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <ContactSection />
+        <ContactSection copy={contact} />
       </main>
       <footer className="shell footer">
         <p>© {new Date().getFullYear()} Ida Bagus Dwi Putra Purnawa</p>
         <a href="https://instagram.com/idabagusdwiputrapurnawa">Instagram <ArrowUpRight size={15} aria-hidden="true" /></a>
-        <a href="#home">Kembali ke atas <ArrowUp size={15} aria-hidden="true" /></a>
+        <a href="#home">{backToTop} <ArrowUp size={15} aria-hidden="true" /></a>
       </footer>
     </>
   );

@@ -1,11 +1,12 @@
 "use client";
 
+import type { Dictionary } from "@/app/i18n/dictionaries";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 const email = "putrapurnawa@gmail.com";
 
-export default function ContactSection() {
+export default function ContactSection({ copy }: { copy: Dictionary["contact"] }) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -37,22 +38,22 @@ export default function ContactSection() {
   return (
     <section id="contact" className="shell section contact" data-scroll-motion aria-labelledby="contact-title">
       <div>
-        <h2 id="contact-title">Hubungi saya</h2>
-        <p>Hubungi saya untuk membahas proyek atau peluang kerja sama.</p>
+        <h2 id="contact-title">{copy.heading}</h2>
+        <p>{copy.description}</p>
         <a className="contact-email" href={`mailto:${email}`}><Mail size={18} aria-hidden="true" />{email}</a>
         <a className="contact-phone" href="tel:+6285738302554">+62 857-3830-2554</a>
         <a className="contact-phone" href="https://gitlab.com/dwiputrapurnawa">GitLab <ArrowUpRight size={14} aria-hidden="true" /></a>
       </div>
       <form className="contact-form" onSubmit={handleSubmit} aria-busy={status === "sending"}>
-        <label>Nama <input name="name" autoComplete="name" required maxLength={120} /></label>
-        <label>Email <input type="email" name="email" autoComplete="email" required maxLength={254} /></label>
-        <label>Pesan <textarea name="message" rows={4} required maxLength={3000} /></label>
+        <label>{copy.name} <input name="name" autoComplete="name" required maxLength={120} /></label>
+        <label>{copy.email} <input type="email" name="email" autoComplete="email" required maxLength={254} /></label>
+        <label>{copy.message} <textarea name="message" rows={4} required maxLength={3000} /></label>
         <button type="submit" className="button button-primary" disabled={status === "sending"}>
-          {status === "sending" ? "Mengirim…" : "Kirim pesan"} <ArrowUpRight size={17} aria-hidden="true" />
+          {status === "sending" ? copy.sending : copy.send} <ArrowUpRight size={17} aria-hidden="true" />
         </button>
         <p className="form-status" role="status">
-          {status === "success" && "Pesan berhasil dikirim."}
-          {status === "error" && "Pesan gagal dikirim. Silakan coba lagi atau hubungi saya lewat email."}
+          {status === "success" && copy.success}
+          {status === "error" && copy.error}
         </p>
       </form>
     </section>

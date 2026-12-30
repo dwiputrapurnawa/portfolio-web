@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Locale } from "@/app/i18n/dictionaries";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from '@/app/providers';
 import '@/styles/globals.css';
@@ -13,21 +13,15 @@ const mono = Geist_Mono({
   variable: "--font-mono",
 });
 
-export const metadata: Metadata = {
-  title: "Ida Bagus Dwi Putra Purnawa — Full Stack Web Developer",
-  description: "Portofolio Ida Bagus Dwi Putra Purnawa, Full Stack Web Developer di Bali yang berfokus pada aplikasi bisnis, ERP, dan integrasi sistem.",
-  icons: {
-    icon: "/favicon.svg",
-  }
-};
-
-export default function RootLayout({
+export default function PortfolioDocument({
   children,
+  locale,
 }: Readonly<{
   children: React.ReactNode;
+  locale: Locale;
 }>) {
   return (
-    <html lang="id" className={`${geist.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${geist.variable} ${mono.variable}`} suppressHydrationWarning>
       <body
         className="antialiased"
       >
