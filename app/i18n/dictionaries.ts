@@ -24,6 +24,12 @@ const id = {
   "projects": {
     "heading": "Proyek pilihan",
     "scope": "Lingkup proyek",
+    "contributions": {
+      "label": "Kontribusi",
+      "banyuatis": ["Pembelian", "Penjualan", "Integrasi akuntansi"],
+      "ngewedang": ["Pembelian bahan dan produk ritel", "Uang muka, pembayaran faktur, dan retur", "Integrasi akuntansi"],
+      "farm": ["Otomatisasi administrasi", "Pengolahan data", "Pelaporan harian"]
+    },
     "illustration": {
       "receipt": "Retur",
       "invoice": "Faktur",
@@ -125,6 +131,12 @@ const en: typeof id = {
   "projects": {
     "heading": "Selected projects",
     "scope": "Project scope",
+    "contributions": {
+      "label": "Contributions",
+      "banyuatis": ["Purchasing", "Sales", "Accounting integration"],
+      "ngewedang": ["Materials and retail purchasing", "Down payments, invoice payments, and returns", "Accounting integration"],
+      "farm": ["Administrative automation", "Data processing", "Daily reporting"]
+    },
     "illustration": {
       "receipt": "Return",
       "invoice": "Invoice",

@@ -27,11 +27,9 @@ const technologies = [
 
 export default async function PortfolioPage({ locale }: { locale: Locale }) {
   const { skip, hero, nav, projects: projectCopy, about, experience: work, certificates: credentials, contact, backToTop } = getDictionary(locale);
-  const tags = projectCopy.tags;
   const erpDetails = {
     role: work.developer.role,
     technologies: "PHP, CodeIgniter 3, MySQL",
-    tags: [tags.purchasing, tags.sales, tags.accounting],
   };
   const projects = [
     {
@@ -40,6 +38,7 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
       ...erpDetails,
       title: "ERP Kopi Banyuatis",
       description: projectCopy.banyuatis,
+      contributions: projectCopy.contributions.banyuatis,
       caseStudyHref: banyuatisPaths[locale],
     },
     {
@@ -48,6 +47,7 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
       ...erpDetails,
       title: "ERP Ngiring Ngewedang",
       description: projectCopy.ngewedang,
+      contributions: projectCopy.contributions.ngewedang,
     },
     {
       ...projectAssets.farm,
@@ -56,7 +56,7 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
       description: projectCopy.farm,
       role: work.developer.role,
       technologies: "PHP, Laravel, MySQL",
-      tags: [tags.automation, tags.reporting],
+      contributions: projectCopy.contributions.farm,
     },
   ] as const;
   const experience = [
@@ -133,9 +133,12 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
                 <div className="project-copy">
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  <ul className="tags" aria-label={projectCopy.scope}>
-                    {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
+                  <div className="project-contributions">
+                    <h4>{projectCopy.contributions.label}</h4>
+                    <ul aria-label={projectCopy.contributions.label} role="list">
+                      {project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
+                    </ul>
+                  </div>
                   <dl className="project-details">
                     <dt>{projectCopy.role}</dt>
                     <dd>{project.role}</dd>
