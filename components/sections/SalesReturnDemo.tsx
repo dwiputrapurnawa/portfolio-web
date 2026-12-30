@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2, ChevronDown, CircleAlert, LoaderCircle, RotateCcw } from "lucide-react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Locale } from "@/app/i18n/dictionaries";
 import SalesReturnChallenge from "./SalesReturnChallenge";
 import styles from "./SalesReturnDemo.module.css";
@@ -69,7 +69,25 @@ function setDemoMode(challenge: boolean) {
 export default function SalesReturnDemo({ locale }: { locale: Locale }) {
   const copy = messages[locale];
   const challenge = useSyncExternalStore(subscribeToHash, () => window.location.hash === challengeHash, () => false);
+  const challengePanel = useRef<HTMLDivElement>(null);
   const amount = locale === "id" ? "Rp150.000" : "IDR 150,000";
+
+  useEffect(() => {
+    const panel = challengePanel.current;
+    if (!challenge || !panel) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      panel.classList.add(styles.challengeVisible);
+      observer.disconnect();
+    });
+    observer.observe(panel);
+
+    return () => {
+      observer.disconnect();
+      panel.classList.remove(styles.challengeVisible);
+    };
+  }, [challenge]);
 
   return (
     <section className={styles.demo} id="demo" aria-labelledby="demo-title">
@@ -85,7 +103,7 @@ export default function SalesReturnDemo({ locale }: { locale: Locale }) {
       <div hidden={challenge}>
         <SyncDemo copy={copy} amount={amount} />
       </div>
-      <div hidden={!challenge}>
+      <div ref={challengePanel} hidden={!challenge}>
         <SalesReturnChallenge locale={locale} amount={amount} />
       </div>
     </section>

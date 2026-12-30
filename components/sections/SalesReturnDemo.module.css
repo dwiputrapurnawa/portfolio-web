@@ -7,6 +7,13 @@
 :global(.dark) .demo { --warning: #ffbe82; }
 .demo h2 { margin-block: 6px; font-size: clamp(30px, 4vw, 38px); letter-spacing: -.035em; font-weight: 650; }
 .note { color: var(--muted); font-size: 14px; line-height: 1.6; }
+@media (prefers-reduced-motion: no-preference) {
+  .challengeVisible { animation: challenge-appear 200ms ease-out; }
+}
+@keyframes challenge-appear {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
 .workspace {
   margin-top: 16px;
   background: var(--surface);
