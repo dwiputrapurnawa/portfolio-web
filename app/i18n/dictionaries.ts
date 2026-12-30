@@ -24,11 +24,12 @@ const id = {
   "projects": {
     "heading": "Proyek pilihan",
     "scope": "Lingkup proyek",
-    "banyuatis": "Di ERP Kopi Banyuatis, saya menangani pembelian, penjualan, dan akunting, termasuk pergerakan stok dan integrasi ke sistem akuntansi.",
-    "ngewedang": "Saya mengembangkan modul pembelian bahan dan produk ritel yang terhubung ke sistem akuntansi. Pekerjaan saya mencakup uang muka, pembayaran faktur, retur pembelian, dan pemantauan status jurnal.",
-    "farm": "Aplikasi untuk mendukung operasional sarana ternak dengan otomatisasi tugas administratif, pengolahan data, dan pelaporan harian.",
+    "role": "Peran",
+    "technology": "Teknologi",
+    "banyuatis": "Saya menangani pembelian, penjualan, dan akunting, termasuk pergerakan stok dan integrasi ke sistem akuntansi.",
+    "ngewedang": "Saya mengintegrasikan pembelian bahan dan produk ritel dengan akuntansi, termasuk uang muka, pembayaran faktur, dan retur.",
+    "farm": "Aplikasi ini mengotomatiskan administrasi, pengolahan data, dan pelaporan harian untuk operasional sarana ternak.",
     "farmTitle": "Sistem Operasional Sarana Ternak",
-    "farmType": "Sistem operasional",
     "tags": {
       "purchasing": "Pembelian",
       "sales": "Penjualan",
@@ -112,11 +113,12 @@ const en: typeof id = {
   "projects": {
     "heading": "Selected projects",
     "scope": "Project scope",
-    "banyuatis": "I worked on purchasing, sales, and accounting for the Kopi Banyuatis ERP, including stock movements and accounting system integration.",
-    "ngewedang": "I developed purchasing modules for materials and retail products and integrated them with the accounting system. My work covered down payments, invoice payments, purchase returns, and journal status tracking.",
-    "farm": "An application for livestock operations that automates administrative tasks, data processing, and daily reporting.",
+    "role": "Role",
+    "technology": "Tech stack",
+    "banyuatis": "I worked on purchasing, sales, and accounting, including stock movements and integration with the accounting system.",
+    "ngewedang": "I integrated purchasing for materials and retail products with accounting, including down payments, invoice payments, and purchase returns.",
+    "farm": "This application automates administrative tasks, data processing, and daily reporting for livestock operations.",
     "farmTitle": "Livestock Operations System",
-    "farmType": "Operations system",
     "tags": {
       "purchasing": "Purchasing",
       "sales": "Sales",

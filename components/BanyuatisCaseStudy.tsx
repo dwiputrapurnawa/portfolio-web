@@ -4,6 +4,7 @@ import Link from "next/link";
 import { banyuatisCaseStudy, banyuatisPaths } from "@/app/i18n/banyuatis-case-study";
 import { getDictionary, type Locale } from "@/app/i18n/dictionaries";
 import Navbar from "@/components/layout/Navbar";
+import SalesReturnDemo from "@/components/sections/SalesReturnDemo";
 
 export default function BanyuatisCaseStudy({ locale }: { locale: Locale }) {
   const copy = banyuatisCaseStudy[locale];
@@ -46,6 +47,7 @@ export default function BanyuatisCaseStudy({ locale }: { locale: Locale }) {
               </section>
             ))}
           </div>
+          <SalesReturnDemo locale={locale} />
         </article>
       </main>
     </>

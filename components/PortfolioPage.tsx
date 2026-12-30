@@ -27,11 +27,33 @@ const technologies = [
 export default async function PortfolioPage({ locale }: { locale: Locale }) {
   const { skip, hero, nav, projects: projectCopy, about, experience: work, certificates: credentials, contact, backToTop } = getDictionary(locale);
   const tags = projectCopy.tags;
-  const erpTags = [tags.purchasing, tags.sales, tags.accounting];
+  const erpDetails = {
+    role: work.developer.role,
+    technologies: "PHP, CodeIgniter 3, MySQL",
+    tags: [tags.purchasing, tags.sales, tags.accounting],
+  };
   const projects = [
-    { ...projectAssets.banyuatis, title: "ERP Kopi Banyuatis", type: "Enterprise Resource Planning", description: projectCopy.banyuatis, tags: erpTags, caseStudyHref: banyuatisPaths[locale] },
-    { ...projectAssets.ngewedang, title: "ERP Ngiring Ngewedang", type: "Enterprise Resource Planning", description: projectCopy.ngewedang, tags: erpTags },
-    { ...projectAssets.farm, title: projectCopy.farmTitle, type: projectCopy.farmType, description: projectCopy.farm, tags: [tags.automation, tags.reporting] },
+    {
+      ...projectAssets.banyuatis,
+      ...erpDetails,
+      title: "ERP Kopi Banyuatis",
+      description: projectCopy.banyuatis,
+      caseStudyHref: banyuatisPaths[locale],
+    },
+    {
+      ...projectAssets.ngewedang,
+      ...erpDetails,
+      title: "ERP Ngiring Ngewedang",
+      description: projectCopy.ngewedang,
+    },
+    {
+      ...projectAssets.farm,
+      title: projectCopy.farmTitle,
+      description: projectCopy.farm,
+      role: work.developer.role,
+      technologies: "PHP, Laravel, MySQL",
+      tags: [tags.automation, tags.reporting],
+    },
   ];
   const experience = [
     { ...work.developer, company: "PT Guna Teknologi Nusantara" },
@@ -97,19 +119,24 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
                     </span>
                     <span>{project.client}</span>
                   </div>
+                  {"caseStudyHref" in project && (
+                    <Link className="project-case-link" href={project.caseStudyHref}>
+                      {banyuatisCaseStudy[locale].link} <ArrowUpRight size={16} aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
                 <div className="project-copy">
-                  <p className="eyebrow">{project.type}</p>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
                   <ul className="tags" aria-label={projectCopy.scope}>
                     {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                   </ul>
-                  {"caseStudyHref" in project && (
-                    <Link className="button button-secondary project-case-link" href={project.caseStudyHref}>
-                      {banyuatisCaseStudy[locale].link} <ArrowUpRight size={16} aria-hidden="true" />
-                    </Link>
-                  )}
+                  <dl className="project-details">
+                    <dt>{projectCopy.role}</dt>
+                    <dd>{project.role}</dd>
+                    <dt>{projectCopy.technology}</dt>
+                    <dd>{project.technologies}</dd>
+                  </dl>
                 </div>
               </article>
             ))}

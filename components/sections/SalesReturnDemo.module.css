@@ -1,0 +1,66 @@
+.demo {
+  --warning: #8c410c;
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+:global(.dark) .demo { --warning: #ffbe82; }
+.demo h2 { margin-block: 6px; font-size: clamp(30px, 4vw, 38px); letter-spacing: -.035em; font-weight: 650; }
+.note { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.workspace {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: 14px;
+}
+.workspace code, .history li span { font: 500 12px/1.5 var(--font-mono), monospace; }
+.bar, .row, .disclosure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bar { padding: 20px 24px; background: var(--panel); flex-wrap: wrap; }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  color: var(--accent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.status[data-status="sending"] { color: var(--muted); }
+.status[data-status="failed"], .history li[data-status="failed"] span { color: var(--warning); }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 24px; }
+.columns h3 { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.row { margin-top: 14px; color: var(--muted); }
+.row code { color: var(--foreground); white-space: nowrap; }
+.disclosure {
+  width: 100%;
+  margin-top: 16px;
+  min-height: 46px;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+.disclosure[aria-expanded="true"] svg { transform: rotate(180deg); }
+.workspace dl .row { margin-top: 6px; }
+.history ol { display: grid; margin-block: 14px 18px; gap: 14px; }
+.history li span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+@media (max-width: 760px) {
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 16px; }
+  .bar { padding: 16px; }
+  .workspace dl { font-size: 13px; }
+}
