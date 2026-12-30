@@ -1,7 +1,10 @@
 export type Locale = "id" | "en";
 
 const id = {
-  "metadata": "Portofolio Ida Bagus Dwi Putra Purnawa, Full Stack Web Developer di Bali yang berfokus pada aplikasi bisnis, ERP, dan integrasi sistem.",
+  "metadata": {
+    "title": "Ida Bagus Dwi Putra Purnawa | Web Developer ERP di Bali",
+    "description": "Portofolio Dwi Putra, web developer di Bali. Lihat proyek ERP yang saya tangani, dari modul pembelian dan penjualan hingga integrasi akuntansi."
+  },
   "skip": "Langsung ke konten",
   "hero": {
     "description": "Saya mengembangkan modul pembelian, penjualan, dan akuntansi untuk sistem ERP.",
@@ -112,7 +115,10 @@ const id = {
 };
 
 const en: typeof id = {
-  "metadata": "Portfolio of Ida Bagus Dwi Putra Purnawa, a full-stack web developer based in Bali focused on business applications, ERP, and system integration.",
+  "metadata": {
+    "title": "Ida Bagus Dwi Putra Purnawa | ERP Web Developer in Bali",
+    "description": "Explore Dwi Putra’s portfolio. I’m a Bali-based web developer working on ERP purchasing and sales modules, business applications, and accounting integrations."
+  },
   "skip": "Skip to content",
   "hero": {
     "description": "I develop purchasing, sales, and accounting modules for ERP systems.",

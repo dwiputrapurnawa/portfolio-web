@@ -8,6 +8,10 @@ export const banyuatisPaths = {
 };
 
 const id = {
+  metadata: {
+    title: "ERP Kopi Banyuatis | Demo Retur Penjualan",
+    description: "Coba demo retur penjualan ERP Kopi Banyuatis dan tantangan cari bug. Pelajari cara antrean jurnal mengirim transaksi ke Akunta.",
+  },
   queueNote: {
     label: "Catatan teknis",
     title: "Kenapa jurnal ERP diproses lewat antrean?",
@@ -56,6 +60,10 @@ const id = {
 };
 
 const en: typeof id = {
+  metadata: {
+    title: "Kopi Banyuatis ERP | Sales Return Demo",
+    description: "Try the Kopi Banyuatis ERP sales return demo and bug challenge. See how a journal queue sends sales return entries to Akunta.",
+  },
   queueNote: {
     label: "Technical note",
     title: "Why does the ERP queue journal entries?",
@@ -108,8 +116,7 @@ export const banyuatisCaseStudy = { id, en };
 export function getBanyuatisMetadata(locale: Locale): Metadata {
   return {
     ...getPortfolioMetadata(locale),
-    title: `ERP Kopi Banyuatis | ${banyuatisCaseStudy[locale].label} · dwi.dev`,
-    description: banyuatisCaseStudy[locale].summary,
+    ...banyuatisCaseStudy[locale].metadata,
     alternates: {
       canonical: banyuatisPaths[locale],
       languages: { ...banyuatisPaths, "x-default": banyuatisPaths.id },
