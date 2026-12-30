@@ -1,8 +1,10 @@
 import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { access } from "node:fs/promises";
 import path from "node:path";
 import { getDictionary, type Locale } from "@/app/i18n/dictionaries";
+import { banyuatisCaseStudy, banyuatisPaths } from "@/app/i18n/banyuatis-case-study";
 import Navbar from "@/components/layout/Navbar";
 import ContactSection from "@/components/sections/ContactSection";
 import ScrollMotion from "@/components/sections/ScrollMotion";
@@ -27,7 +29,7 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
   const tags = projectCopy.tags;
   const erpTags = [tags.purchasing, tags.sales, tags.accounting];
   const projects = [
-    { ...projectAssets.banyuatis, title: "ERP Kopi Banyuatis", type: "Enterprise Resource Planning", description: projectCopy.banyuatis, tags: erpTags },
+    { ...projectAssets.banyuatis, title: "ERP Kopi Banyuatis", type: "Enterprise Resource Planning", description: projectCopy.banyuatis, tags: erpTags, caseStudyHref: banyuatisPaths[locale] },
     { ...projectAssets.ngewedang, title: "ERP Ngiring Ngewedang", type: "Enterprise Resource Planning", description: projectCopy.ngewedang, tags: erpTags },
     { ...projectAssets.farm, title: projectCopy.farmTitle, type: projectCopy.farmType, description: projectCopy.farm, tags: [tags.automation, tags.reporting] },
   ];
@@ -103,6 +105,11 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
                   <ul className="tags" aria-label={projectCopy.scope}>
                     {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                   </ul>
+                  {"caseStudyHref" in project && (
+                    <Link className="button button-secondary project-case-link" href={project.caseStudyHref}>
+                      {banyuatisCaseStudy[locale].link} <ArrowUpRight size={16} aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
               </article>
             ))}
