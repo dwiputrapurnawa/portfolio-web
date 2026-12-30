@@ -14,10 +14,8 @@ const projects = [
     type: "Enterprise Resource Planning",
     image: "/images/kopi-banyuatis.png",
     logoStyle: "coffee",
-    flowLabel: "Alur transaksi ERP",
-    steps: ["Pembelian", "Stok", "Akuntansi"],
     description: "Sistem ERP yang menghubungkan pembelian, penjualan, persediaan, dan akuntansi. Pengembangan mencakup alur transaksi lintas modul, pergerakan stok, serta integrasi ke sistem akuntansi.",
-    tags: ["Purchasing", "Inventory", "Accounting"],
+    tags: ["Pembelian", "Penjualan", "Akunting"],
   },
   {
     title: "ERP Ngiring Ngewedang",
@@ -25,10 +23,8 @@ const projects = [
     type: "Enterprise Resource Planning",
     image: "/images/ngiring-ngewedang.png",
     logoStyle: "ngewedang",
-    flowLabel: "Alur pembelian dan pencatatan",
-    steps: ["Pesanan", "Faktur", "Jurnal"],
     description: "Pengembangan modul pembelian bahan dan produk ritel dengan integrasi akuntansi. Cakupannya meliputi uang muka, pembayaran faktur, retur pembelian, dan pemantauan status jurnal.",
-    tags: ["Purchasing", "Retur Pembelian", "Accounting"],
+    tags: ["Pembelian", "Penjualan", "Akunting"],
   },
   {
     title: "Sistem Operasional Sarana Ternak",
@@ -36,8 +32,6 @@ const projects = [
     type: "Sistem operasional",
     image: "/images/puri-pangan-sejati.png",
     logoStyle: "farm",
-    flowLabel: "Alur otomatisasi",
-    steps: ["Data", "Otomatisasi", "Laporan"],
     description: "Aplikasi untuk mendukung operasional sarana ternak dengan otomatisasi tugas administratif, pengolahan data, dan pelaporan harian.",
     tags: ["Otomatisasi", "Pelaporan"],
   },
@@ -133,12 +127,6 @@ export default async function Home() {
                       <Image src={project.image} alt="" width={31} height={31} />
                     </span>
                     <span>{project.client}</span>
-                  </div>
-                  <div className="project-flow" data-scroll-motion>
-                    <p className="eyebrow">{project.flowLabel}</p>
-                    <ol aria-label={project.flowLabel}>
-                      {project.steps.map((step) => <li key={step}>{step}</li>)}
-                    </ol>
                   </div>
                 </div>
                 <div className="project-copy">
