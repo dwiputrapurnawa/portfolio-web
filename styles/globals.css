@@ -246,7 +246,7 @@ button:disabled { cursor: wait; opacity: .65; }
   .project-grid { row-gap: 0; }
   .project-card {
     display: grid;
-    grid-row: span 5;
+    grid-row: span 6;
     grid-template-rows: subgrid;
     margin-bottom: 18px;
   }

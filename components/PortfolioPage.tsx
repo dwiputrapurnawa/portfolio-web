@@ -8,6 +8,7 @@ import { banyuatisCaseStudy, banyuatisPaths } from "@/app/i18n/banyuatis-case-st
 import Navbar from "@/components/layout/Navbar";
 import ContactSection from "@/components/sections/ContactSection";
 import ScrollMotion from "@/components/sections/ScrollMotion";
+import ProjectIllustration from "@/components/sections/ProjectIllustration";
 import portrait from "@/public/images/my_photo.png";
 
 const projectAssets = {
@@ -35,6 +36,7 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
   const projects = [
     {
       ...projectAssets.banyuatis,
+      illustration: "returns",
       ...erpDetails,
       title: "ERP Kopi Banyuatis",
       description: projectCopy.banyuatis,
@@ -42,19 +44,21 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
     },
     {
       ...projectAssets.ngewedang,
+      illustration: "invoice",
       ...erpDetails,
       title: "ERP Ngiring Ngewedang",
       description: projectCopy.ngewedang,
     },
     {
       ...projectAssets.farm,
+      illustration: "report",
       title: projectCopy.farmTitle,
       description: projectCopy.farm,
       role: work.developer.role,
       technologies: "PHP, Laravel, MySQL",
       tags: [tags.automation, tags.reporting],
     },
-  ];
+  ] as const;
   const experience = [
     { ...work.developer, company: "PT Guna Teknologi Nusantara" },
     { ...work.qa, company: "Dinas Komunikasi, Informatika dan Statistik Provinsi Bali" },
@@ -125,6 +129,7 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
                     </Link>
                   )}
                 </div>
+                <ProjectIllustration kind={project.illustration} copy={projectCopy.illustration} locale={locale} />
                 <div className="project-copy">
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>

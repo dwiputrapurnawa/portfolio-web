@@ -1,0 +1,45 @@
+.illustration {
+  --sheet: var(--surface);
+  --rule: #b8c9d8;
+  --gold: #8e5507;
+  --coral: #ad4130;
+  --teal: #006b61;
+  --bar: #65a9a1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding-inline: 6px;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 23%, transparent) .8px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+  font-family: var(--font-mono), monospace;
+}
+
+:global(.dark) .illustration {
+  --sheet: #1a2633;
+  --rule: #46586b;
+  --gold: #ffca78;
+  --coral: #ffa28a;
+  --teal: #6be0cb;
+  --bar: #3a807d;
+}
+
+.illustration svg {
+  width: min(100%, 300px);
+  height: auto;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .receipt, .deposit, .bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transition: transform 280ms ease-out;
+  }
+  :global(.project-card:hover) .receipt { transform: translateY(-2px); }
+  :global(.project-card:hover) .deposit { transform: scaleY(1.32); }
+  :global(.project-card:hover) .bar { transform: scaleY(1.07); }
+}

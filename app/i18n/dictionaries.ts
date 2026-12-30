@@ -24,6 +24,18 @@ const id = {
   "projects": {
     "heading": "Proyek pilihan",
     "scope": "Lingkup proyek",
+    "illustration": {
+      "receipt": "Retur",
+      "invoice": "Faktur",
+      "deposit": "Uang muka",
+      "balance": "Sisa tagihan",
+      "report": "Laporan harian",
+      "records": "48 catatan",
+      "days": ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"],
+      "returnsAlt": "Struk retur Rp150.000 terhubung ke dua jurnal dengan nilai yang sama.",
+      "invoiceAlt": "Faktur Rp1.000.000 dengan uang muka Rp300.000 dan sisa tagihan Rp700.000.",
+      "reportAlt": "Grafik jumlah catatan harian dari Senin sampai Minggu, total 48 catatan."
+    },
     "role": "Peran",
     "technology": "Teknologi",
     "banyuatis": "Saya menangani pembelian, penjualan, dan akunting, termasuk pergerakan stok dan integrasi ke sistem akuntansi.",
@@ -113,6 +125,18 @@ const en: typeof id = {
   "projects": {
     "heading": "Selected projects",
     "scope": "Project scope",
+    "illustration": {
+      "receipt": "Return",
+      "invoice": "Invoice",
+      "deposit": "Deposit",
+      "balance": "Balance",
+      "report": "Daily report",
+      "records": "48 records",
+      "days": ["M", "T", "W", "T", "F", "S", "S"],
+      "returnsAlt": "A return receipt for IDR 150,000 linked to two journal entries for the same amount.",
+      "invoiceAlt": "An invoice for IDR 1,000,000 with a deposit of IDR 300,000 and an outstanding balance of IDR 700,000.",
+      "reportAlt": "Daily record counts from Monday to Sunday, totaling 48 records."
+    },
     "role": "Role",
     "technology": "Tech stack",
     "banyuatis": "I worked on purchasing, sales, and accounting, including stock movements and integration with the accounting system.",
