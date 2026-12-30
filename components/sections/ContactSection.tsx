@@ -51,6 +51,8 @@ export default function ContactSection({ copy }: { copy: Dictionary["contact"] }
           <a className="contact-phone" href="https://gitlab.com/dwiputrapurnawa">GitLab <ArrowUpRight size={14} aria-hidden="true" /></a>
         </div>
         <form className="contact-form" onSubmit={handleSubmit} aria-busy={status === "sending"}>
+          <input type="hidden" name="_template" value="box" />
+          <input type="hidden" name="_subject" value="dwi.dev | Pesan baru dari portofolio" />
           <label>{copy.name} <input name="name" autoComplete="name" required maxLength={120} /></label>
           <label>{copy.email} <input type="email" name="email" autoComplete="email" required maxLength={254} /></label>
           <label>{copy.message} <textarea name="message" rows={4} required maxLength={3000} /></label>
