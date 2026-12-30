@@ -261,8 +261,7 @@ button:disabled { cursor: wait; opacity: .65; }
 }
 .contact-form textarea { resize: vertical; }
 .contact-form button { justify-self: start; }
-.form-status:empty { display: none; }
-.form-status { font-size: 14px; }
+.form-status { color: var(--muted); font-size: 14px; }
 .footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding-block: 20px; color: var(--muted); font-size: 13px; }
 
 @media (max-width: 900px) {
