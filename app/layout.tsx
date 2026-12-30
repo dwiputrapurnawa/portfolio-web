@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { Montserrat, Open_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from '@/app/providers';
 import '@/styles/globals.css';
 
-const montserrat = Montserrat({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  variable: "--font-geist",
 });
 
-const openSans = Open_Sans({
+const mono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-open-sans",
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Ida Bagus Dwi Putra Purnawa Portfolio Website",
-  description: "Ida Bagus Dwi Putra Purnawa Portfolio Website",
+  title: "Ida Bagus Dwi Putra Purnawa — Full Stack Web Developer",
+  description: "Portofolio Ida Bagus Dwi Putra Purnawa, Full Stack Web Developer di Bali yang berfokus pada aplikasi bisnis, ERP, dan integrasi sistem.",
   icons: {
     icon: "/favicon.svg",
   }
@@ -27,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${openSans.variable}`} suppressHydrationWarning>
+    <html lang="id" className={`${geist.variable} ${mono.variable}`} suppressHydrationWarning>
       <body
         className="antialiased"
       >
