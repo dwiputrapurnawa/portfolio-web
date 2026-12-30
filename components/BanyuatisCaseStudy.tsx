@@ -5,6 +5,7 @@ import { banyuatisCaseStudy, banyuatisPaths } from "@/app/i18n/banyuatis-case-st
 import { getDictionary, type Locale } from "@/app/i18n/dictionaries";
 import Navbar from "@/components/layout/Navbar";
 import SalesReturnDemo from "@/components/sections/SalesReturnDemo";
+import studyLogo from "@/public/images/kopi-banyuatis-study.webp";
 
 export default function BanyuatisCaseStudy({ locale }: { locale: Locale }) {
   const copy = banyuatisCaseStudy[locale];
@@ -38,7 +39,7 @@ export default function BanyuatisCaseStudy({ locale }: { locale: Locale }) {
               </ul>
             </div>
             <div className="case-study-brand">
-              <Image src="/images/kopi-banyuatis.png" alt="" width={170} height={170} />
+              <Image src={studyLogo} alt="" unoptimized />
             </div>
           </header>
 

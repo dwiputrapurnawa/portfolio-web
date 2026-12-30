@@ -8,7 +8,10 @@ import ContactSection from "@/components/sections/ContactSection";
 import CvDownload from "@/components/sections/CvDownload";
 import ScrollMotion from "@/components/sections/ScrollMotion";
 import ProjectIllustration from "@/components/sections/ProjectIllustration";
-import portrait from "@/public/images/my_photo.png";
+import portraitSmall from "@/public/images/portrait-384.avif";
+import portraitMedium from "@/public/images/portrait-700.avif";
+import portraitLarge from "@/public/images/portrait-1080.avif";
+import portraitFallback from "@/public/images/portrait-1080.webp";
 
 const projectAssets = {
   banyuatis: { client: "Kopi Banyuatis", image: "/images/kopi-banyuatis.png", logoStyle: "coffee" },
@@ -94,7 +97,14 @@ export default async function PortfolioPage({ locale }: { locale: Locale }) {
           </div>
           <figure className="portrait">
             <div className="portrait-frame">
-              <Image src={portrait} alt={hero.portrait} fill priority sizes="(max-width: 420px) calc(100vw - 60px), 346px" />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet={`${portraitSmall.src} 384w, ${portraitMedium.src} 700w, ${portraitLarge.src} 1080w`}
+                  sizes="(max-width: 406px) calc(100vw - 60px), 346px"
+                />
+                <Image src={portraitFallback} alt={hero.portrait} fill unoptimized loading="eager" fetchPriority="high" />
+              </picture>
             </div>
             <figcaption>{hero.location}</figcaption>
           </figure>
