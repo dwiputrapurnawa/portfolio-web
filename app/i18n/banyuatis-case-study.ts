@@ -8,6 +8,17 @@ export const banyuatisPaths = {
 };
 
 const id = {
+  queueNote: {
+    label: "Catatan teknis",
+    title: "Kenapa jurnal ERP diproses lewat antrean?",
+    intro: "Saat Akunta sedang bermasalah, pengguna tetap bisa menyimpan transaksi di ERP. Pengiriman jurnal berjalan terpisah melalui proses terjadwal.",
+    steps: [
+      ["Transaksi ERP", "Simpan transaksi"],
+      ["Antrean jurnal", "Tunggu proses terjadwal"],
+      ["Akunta", "Terima dan catat jurnal"],
+    ],
+    retry: "Jika pengiriman gagal, status dan rincian kesalahan bisa diperiksa di transaksi yang sama. Pengguna bisa mencoba ulang sinkronisasi dari sana."
+  },
   label: "Studi kasus",
   link: "Lihat studi kasus",
   back: "Kembali ke proyek",
@@ -45,6 +56,17 @@ const id = {
 };
 
 const en: typeof id = {
+  queueNote: {
+    label: "Technical note",
+    title: "Why does the ERP queue journal entries?",
+    intro: "When Akunta is unavailable, users can still save transactions in the ERP. A scheduled job sends the journal entries separately.",
+    steps: [
+      ["ERP transaction", "Save the transaction"],
+      ["Journal queue", "Wait for the scheduled job"],
+      ["Akunta", "Receive and post the journal"],
+    ],
+    retry: "If a sync fails, users can check the status and error details on the same transaction and retry the sync from there."
+  },
   label: "Case study",
   link: "View case study",
   back: "Back to projects",

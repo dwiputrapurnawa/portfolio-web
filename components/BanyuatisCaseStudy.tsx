@@ -53,6 +53,21 @@ export default function BanyuatisCaseStudy({ locale }: { locale: Locale }) {
             ))}
           </div>
           <SalesReturnDemo locale={locale} />
+          <section className="queue-note" id="journal-queue" aria-labelledby="journal-queue-title">
+            <p className="eyebrow">{copy.queueNote.label}</p>
+            <h2 id="journal-queue-title">{copy.queueNote.title}</h2>
+            <p>{copy.queueNote.intro}</p>
+            <ol className="queue-flow" role="list">
+              {copy.queueNote.steps.map(([title, detail], index) => (
+                <li key={title} className={index === 1 ? "queue-flow-highlight" : undefined}>
+                  {index > 0 && <ArrowDown className="queue-flow-arrow" size={18} aria-hidden="true" />}
+                  <strong>{title}</strong>
+                  <span>{detail}</span>
+                </li>
+              ))}
+            </ol>
+            <p>{copy.queueNote.retry}</p>
+          </section>
         </article>
       </main>
     </>
