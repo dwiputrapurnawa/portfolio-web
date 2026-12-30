@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowDown, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { banyuatisCaseStudy, banyuatisPaths } from "@/app/i18n/banyuatis-case-study";
@@ -19,9 +19,14 @@ export default function BanyuatisCaseStudy({ locale }: { locale: Locale }) {
       <Navbar locale={locale} copy={nav} alternateHref={alternateHref} />
       <main className="shell case-study" id="main">
         <article aria-labelledby="case-title">
-          <Link className="button button-secondary" href={`${home}#portfolio`}>
-            <ArrowLeft size={16} aria-hidden="true" /> {copy.back}
-          </Link>
+          <div className="case-study-actions">
+            <Link className="button button-secondary" href={`${home}#portfolio`}>
+              <ArrowLeft size={16} aria-hidden="true" /> {copy.back}
+            </Link>
+            <a className="button button-primary" href="#find-the-bug">
+              {copy.challenge} <ArrowDown size={16} aria-hidden="true" />
+            </a>
+          </div>
 
           <header className="case-study-header">
             <div className="case-study-intro">

@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2, ChevronDown, CircleAlert, LoaderCircle, RotateCcw } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Locale } from "@/app/i18n/dictionaries";
 import SalesReturnChallenge from "./SalesReturnChallenge";
 import styles from "./SalesReturnDemo.module.css";
@@ -51,19 +51,36 @@ const messages = {
   },
 };
 
+const challengeHash = "#find-the-bug";
+
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+function setDemoMode(challenge: boolean) {
+  const hash = challenge ? challengeHash : "#demo";
+  if (window.location.hash === hash) return;
+
+  window.history.replaceState(window.history.state, "", hash);
+  window.dispatchEvent(new Event("hashchange"));
+}
+
 export default function SalesReturnDemo({ locale }: { locale: Locale }) {
   const copy = messages[locale];
-  const [challenge, setChallenge] = useState(false);
+  const challenge = useSyncExternalStore(subscribeToHash, () => window.location.hash === challengeHash, () => false);
   const amount = locale === "id" ? "Rp150.000" : "IDR 150,000";
 
   return (
     <section className={styles.demo} id="demo" aria-labelledby="demo-title">
       <p className="eyebrow">{copy.label}</p>
-      <h2 id="demo-title">{copy.title}</h2>
+      <div id="find-the-bug" tabIndex={-1}>
+        <h2 id="demo-title">{copy.title}</h2>
+      </div>
       <p className={styles.note}>{copy.disclaimer}</p>
       <div className={styles.modes} role="group" aria-labelledby="demo-title">
-        <button type="button" aria-pressed={!challenge} onClick={() => setChallenge(false)}>{copy.sync}</button>
-        <button type="button" aria-pressed={challenge} onClick={() => setChallenge(true)}>{copy.challenge}</button>
+        <button type="button" aria-pressed={!challenge} onClick={() => setDemoMode(false)}>{copy.sync}</button>
+        <button type="button" aria-pressed={challenge} onClick={() => setDemoMode(true)}>{copy.challenge}</button>
       </div>
       <div hidden={challenge}>
         <SyncDemo copy={copy} amount={amount} />

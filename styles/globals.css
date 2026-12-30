@@ -281,6 +281,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .hero-stack li { background: var(--surface); padding: 6px 8px; font: 500 11px/1.4 var(--font-mono), monospace; }
 
 .case-study { max-width: 1040px; padding-block: 46px 72px; }
+.case-study-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .case-study-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(210px, 318px);
@@ -325,6 +326,7 @@ button:disabled { cursor: wait; opacity: .65; }
 
 @media (max-width: 760px) {
   .case-study { padding-block: 25px 40px; }
+  .case-study-actions { flex-direction: column; align-items: start; }
   .case-study-header { grid-template-columns: 1fr; gap: 22px; margin-block: 24px; }
   .case-study-intro { gap: 12px; }
   .case-study-header h1 { font-size: clamp(37px, 11.3vw, 52px); }

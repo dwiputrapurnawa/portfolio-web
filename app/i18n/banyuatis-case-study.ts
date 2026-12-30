@@ -11,6 +11,7 @@ const id = {
   label: "Studi kasus",
   link: "Lihat studi kasus",
   back: "Kembali ke proyek",
+  challenge: "Coba tantangan cari bug",
   summary: "Menghubungkan transaksi ERP Kopi Banyuatis dengan Akunta lewat antrean jurnal dan status sinkronisasi yang bisa dipantau pengguna.",
   sections: [
     {
@@ -47,6 +48,7 @@ const en: typeof id = {
   label: "Case study",
   link: "View case study",
   back: "Back to projects",
+  challenge: "Try the bug challenge",
   summary: "Connecting Kopi Banyuatis ERP transactions to Akunta through a journal queue, with sync status visible to users.",
   sections: [
     {

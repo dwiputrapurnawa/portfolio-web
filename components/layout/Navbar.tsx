@@ -33,7 +33,7 @@ export default function Navbar({ locale, copy, alternateHref }: {
         <div className="nav-actions">
           <a
             className="nav-contact language-switch"
-            href={alternateHref ?? `${isIndonesian ? "/en" : "/"}${hash}`}
+            href={`${alternateHref ?? (isIndonesian ? "/en" : "/")}${hash}`}
             hrefLang={targetLocale}
             lang={targetLocale}
             aria-label={isIndonesian ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
