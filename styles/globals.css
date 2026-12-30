@@ -189,7 +189,10 @@ button:disabled { cursor: wait; opacity: .65; }
 .section p:not(.eyebrow) { line-height: 1.6; }
 #portfolio { padding-block: 58px; }
 .section-heading { margin-bottom: 28px; }
-.project-grid { display: grid; grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr); gap: 18px; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (min-width: 1060px) {
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .project-card {
   display: flex;
   flex-direction: column;
@@ -216,6 +219,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .project-logo { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 5px; }
 .project-logo img { width: 31px; height: 31px; object-fit: contain; }
 .coffee { background: #f0e1c2; }
+.ngewedang { background: #fcfcfc; }
 .farm { background: #edf3e9; }
 .project-flow { display: grid; gap: 8px; }
 .project-flow .eyebrow { font-size: 11px; }

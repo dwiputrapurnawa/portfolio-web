@@ -20,6 +20,17 @@ const projects = [
     tags: ["Purchasing", "Inventory", "Accounting"],
   },
   {
+    title: "ERP Ngiring Ngewedang",
+    client: "Ngiring Ngewedang",
+    type: "Enterprise Resource Planning",
+    image: "/images/ngiring-ngewedang.png",
+    logoStyle: "ngewedang",
+    flowLabel: "Alur pembelian dan pencatatan",
+    steps: ["Pesanan", "Faktur", "Jurnal"],
+    description: "Pengembangan modul pembelian bahan dan produk ritel dengan integrasi akuntansi. Cakupannya meliputi uang muka, pembayaran faktur, retur pembelian, dan pemantauan status jurnal.",
+    tags: ["Purchasing", "Retur Pembelian", "Accounting"],
+  },
+  {
     title: "Sistem Operasional Sarana Ternak",
     client: "Puri Pangan Sejati",
     type: "Sistem operasional",
